@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aisifu-server
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/aisifu?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: ${DB_PASSWORD:change-me}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  register:
+    # 邀请制：留空 = 关闭注册；上线务必用环境变量 APP_REGISTER_INVITE_CODE 覆盖
+    invite-code: ${REGISTER_INVITE_CODE:aisifu-local}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me}
+    expire-seconds: 604800
+  crypto:
+    # 用于加密用户模型密钥，上线前务必替换为独立随机串，且不要再改（改了已存密钥解不开）
+    secret: ${CRYPTO_SECRET:dev-only-change-me}
+  init:
+    admin-username: admin
+    admin-password: ${ADMIN_PASSWORD:change-me}
+    demo-username: demo
+    demo-password: ${DEMO_PASSWORD:change-me}
+  llm:
+    provider: deepseek
+    base-url: https://api.deepseek.com
+    model: deepseek-chat
+    # 密钥优先级：本文件 > 环境变量 DEEPSEEK_API_KEY > Mock 模式
+    api-key-file: D:/AISIFU/.secrets/deepseek.key
+    api-key: ${LLM_API_KEY:}
+    connect-timeout-seconds: 10
+    read-timeout-seconds: 90
+    temperature: 0.3
+
+logging:
+  level:
+    com.aisifu: info

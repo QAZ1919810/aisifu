@@ -1,0 +1,282 @@
+/* =============================================================
+   埃思辅 · 全局样式
+   设计语言：墨绿主色 + 暖白底 + 细边浅卡片 + 大字号内容
+   ============================================================= */
+
+:root {
+  --brand: #246b54;
+  --brand-dark: #1c5945;
+  --brand-light: #eaf3ed;
+  --brand-tint: #f2f8f1;
+
+  --text: #25382f;
+  --text-body: #3d4f45;
+  --muted: #6b7a6d;
+  --text-faint: #8c9a8e;
+
+  --bg: #f5f7f4;
+  --surface: #ffffff;
+  --surface-soft: #fbfdfa;
+
+  --border: #e2e9e1;
+  --border-soft: #e9efe6;
+
+  --warn: #b07b3a;
+  --danger: #bf6a52;
+  --good: #2f7d5d;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(31, 58, 45, 0.04);
+
+  /* Element Plus 主题变量 */
+  --el-color-primary: #246b54;
+  --el-color-primary-light-3: #4d8a72;
+  --el-color-primary-light-5: #79a992;
+  --el-color-primary-light-7: #a9c9b8;
+  --el-color-primary-light-8: #c9dcd0;
+  --el-color-primary-light-9: #eaf3ed;
+  --el-color-primary-dark-2: #1c5945;
+
+  --el-color-success: #2f7d5d;
+  --el-color-success-light-9: #e9f4ec;
+  --el-color-warning: #b07b3a;
+  --el-color-warning-light-9: #fbf3e7;
+  --el-color-danger: #bf6a52;
+  --el-color-danger-light-9: #fbeeea;
+  --el-color-error: #bf6a52;
+  --el-color-info: #6b7a6d;
+
+  --el-text-color-primary: #25382f;
+  --el-text-color-regular: #3d4f45;
+  --el-text-color-secondary: #6b7a6d;
+  --el-text-color-placeholder: #a4b0a3;
+
+  --el-border-color: #e2e9e1;
+  --el-border-color-light: #e9efe6;
+  --el-border-color-lighter: #eef3ec;
+  --el-border-color-extra-light: #f3f7f1;
+
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f7faf5;
+  --el-fill-color-lighter: #fafcf8;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f7f4;
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+  --el-font-size-base: 14px;
+  --el-box-shadow-light: 0 6px 24px rgba(31, 58, 45, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d7e2d5; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #c3d3c2; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 排版 ---------- */
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.page-sub {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; }
+.small { font-size: 12px; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 题干与材料 ---------- */
+.stem {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.material {
+  background: #f1f5ee;
+  border: 1px solid #e6eee3;
+  border-radius: 10px;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: #3d4f45;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.tag-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* ---------- Element Plus 细节 ---------- */
+.el-button {
+  border-radius: 10px;
+  font-weight: 400;
+}
+.el-button--primary {
+  --el-button-bg-color: var(--brand);
+  --el-button-border-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand-dark);
+  --el-button-hover-border-color: var(--brand-dark);
+  --el-button-active-bg-color: var(--brand-dark);
+  --el-button-active-border-color: var(--brand-dark);
+}
+.el-button--primary.is-plain {
+  --el-button-bg-color: var(--brand-tint);
+  --el-button-border-color: #c9dcd0;
+  --el-button-text-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand);
+  --el-button-hover-border-color: var(--brand);
+  --el-button-hover-text-color: #fff;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border) inset !important;
+  background: #fff;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--brand) inset !important;
+}
+.el-textarea__inner { line-height: 1.8; }
+
+.el-tag {
+  border-radius: 6px;
+  font-weight: 400;
+}
+
+.el-table {
+  --el-table-border-color: var(--border-soft);
+  --el-table-header-bg-color: #f7faf5;
+  --el-table-header-text-color: #6b7a6d;
+  --el-table-row-hover-bg-color: #fafcf8;
+  border-radius: 10px;
+}
+.el-table th.el-table__cell {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+.el-table td.el-table__cell { padding: 10px 0; }
+
+.el-tabs__item {
+  font-size: 14px;
+  color: var(--muted);
+}
+.el-tabs__item.is-active { color: var(--brand); font-weight: 500; }
+.el-tabs__active-bar { background: var(--brand); height: 2px; border-radius: 2px; }
+.el-tabs__nav-wrap::after { height: 1px; background: var(--border-soft); }
+
+.el-radio-button__inner {
+  border-radius: 9px !important;
+  border: 1px solid var(--border) !important;
+  background: #fff;
+  color: var(--muted);
+  box-shadow: none !important;
+  margin-right: 6px;
+}
+.el-radio-button.is-active .el-radio-button__inner {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(36, 107, 84, 0.18) !important;
+}
+
+.el-dialog {
+  border-radius: 16px;
+  padding: 24px 26px 20px;
+}
+.el-dialog__title { font-size: 17px; font-weight: 600; }
+.el-message-box { border-radius: 14px; }
+.el-message { border-radius: 10px; }
+
+.el-pagination.is-background .el-pager li {
+  border-radius: 8px;
+}
+.el-pagination button, .el-pager li { border-radius: 8px; }
+
+.el-dropdown-menu { border-radius: 12px; padding: 6px; }
+.el-dropdown-menu__item { border-radius: 8px; font-size: 13px; }
+
+.el-empty__description p { color: var(--text-faint); }
+
+.el-menu { border-right: none; background: transparent; }
+.el-menu-item {
+  height: 40px;
+  line-height: 40px;
+  margin: 2px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: #5f6f63;
+}
+.el-menu-item:hover { background: #f0f6ef; color: var(--brand); }
+.el-menu-item.is-active {
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+/* ---------- 打印：只输出内容区 ---------- */
+@media print {
+  body { background: #fff; }
+  .aside,
+  .header,
+  .no-print,
+  .el-message,
+  .el-message-box__wrapper { display: none !important; }
+  .main { padding: 0 !important; background: #fff; }
+  .layout { height: auto; }
+  .card { border: 1px solid #ddd; box-shadow: none; }
+  @page { margin: 16mm; }
+}

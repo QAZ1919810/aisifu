@@ -1,0 +1,21 @@
+# 密钥与本地产物，禁止提交
+.secrets/
+.data/
+*.key
+*.log
+
+# 构建产物
+code/aisifu-server/target/
+code/aisifu-web/node_modules/
+code/aisifu-web/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+# 备份与部署产物（含数据库、jar、dump）
+backup/
+deploy/
+*.zip
+# 真实配置（含密钥），仓库只保留 example
+code/aisifu-server/src/main/resources/application.yml
